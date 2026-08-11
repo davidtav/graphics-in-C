@@ -1,0 +1,32 @@
+# --- Build & CMake ---
+# Ignora toda a pasta de build (recomendado)
+/build/
+# Caso você rode cmake na raiz, ignore estes também:
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.ninja
+.ninja_deps
+.ninja_log
+compile_commands.json
+
+# --- Dependências (vcpkg) ---
+# A pasta vcpkg_installed não deve ser rastreada
+vcpkg_installed/
+
+# --- Executáveis ---
+# Ignora o binário principal e executáveis de teste
+main
+*.out
+*.exe
+
+# --- VS Code ---
+# Ignora configurações locais do editor
+.vscode/
+
+# --- Arquivos Temporários e SO ---
+.DS_Store
+*.swp
+*~
+*.log
