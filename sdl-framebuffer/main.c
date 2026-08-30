@@ -42,6 +42,7 @@ void clear(uint32_t color)
 
 int main(void)
 {
+    SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "x11");
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Texture *texture;
@@ -59,7 +60,7 @@ int main(void)
         "SDL Framebuffer",
         WIDTH * 2,
         HEIGHT * 2,
-        0);
+        SDL_WINDOW_RESIZABLE);
 
     if (window == NULL)
     {
@@ -114,27 +115,41 @@ int main(void)
         uint64_t start = SDL_GetPerformanceCounter();
         while (SDL_PollEvent(&event))
         {
-            if (event.type == SDL_EVENT_QUIT)
+            while (SDL_PollEvent(&event))
             {
-                is_running = 0;
+                if (event.type == SDL_EVENT_QUIT)
+                {
+                    is_running = 0;
+                }
+                else if (event.type == SDL_EVENT_KEY_DOWN)
+                {
+                    /* Fecha a janela ao pressionar a tecla ESC */
+                    if (event.key.key == SDLK_ESCAPE)
+                    {
+                        is_running = 0;
+                    }
+                }
             }
         }
         clear(0x2A2A2A); // cor de fundo cinza escuro
 
         /*atualizando o efeito de fogo*/
-        for (uint32_t x = 0; x < FIRE_W; x++){
-            for (uint32_t y = 1; y < FIRE_H; y++){
+        for (uint32_t x = 0; x < FIRE_W; x++)
+        {
+            for (uint32_t y = 1; y < FIRE_H; y++)
+            {
                 uint32_t src = FIRE_W * y + x;
                 uint32_t rand_idx = rand() % 4;
-                int32_t dst_x =(int32_t)x - (int32_t)rand_idx + 1;
-                if (dst_x < 0 || dst_x >= FIRE_W){
+                int32_t dst_x = (int32_t)x - (int32_t)rand_idx + 1;
+                if (dst_x < 0 || dst_x >= FIRE_W)
+                {
                     continue;
                 }
 
-                int32_t dst =((int32_t)y - 1) * FIRE_W + dst_x;
+                int32_t dst = ((int32_t)y - 1) * FIRE_W + dst_x;
                 uint8_t src_val = fire_pixels[src];
                 uint8_t decay = rand_idx & 1;
-                fire_pixels[dst] =(src_val > decay)? src_val - decay : 0;
+                fire_pixels[dst] = (src_val > decay) ? src_val - decay : 0;
             }
         }
         /*renderizando o efeito de fogo*/
